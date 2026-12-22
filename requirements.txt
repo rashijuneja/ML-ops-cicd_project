@@ -2,7 +2,8 @@ pandas
 scikit-learn
 joblib
 pytest
-
+flask
+gunicorn
 
 
 
