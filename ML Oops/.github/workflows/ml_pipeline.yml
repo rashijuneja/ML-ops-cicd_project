@@ -1,47 +1,25 @@
-name: ML CI Pipeline
+name: ML Project
 
-on:
-
-  push:
-
-    branches:
-
-      - main
-
-  pull_request:
-
-    branches:
-
-      - main
+on: [push, pull_request]
 
 jobs:
-
-  ml-pipeline:
-
+  build:
     runs-on: ubuntu-latest
 
     steps:
-
-      - name: Checkout Repository
-
+      - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Setup Python
-
         uses: actions/setup-python@v5
-
         with:
+          python-version: '3.13'
 
-          python-version: "3.12"
-
-      - name: Install Dependencies
-
+      - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run Tests
-
-        run: pytest -v
-
-      - name: Train Model
-
+      - name: Train model
         run: python train.py
+
+      - name: Run tests
+        run: python -m pytest -v
